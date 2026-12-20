@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "buscador-stac"
+version = "0.1.0"
+description = "Busca imágenes satelitales en varios catálogos STAC a la vez y entrega el código para bajarlas. Con servidor MCP."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "GeoAI LATAM" }]
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+descarga = ["pystac-client>=0.8", "odc-stac>=0.3.10", "planetary-computer>=1.0", "rioxarray>=0.15"]
+dev = ["pytest>=8", "mcp>=1.2", "pystac-client>=0.8", "odc-stac>=0.3.10", "planetary-computer>=1.0", "rioxarray>=0.15"]
+
+[project.scripts]
+buscador-stac = "buscador_stac.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/buscador_stac"]

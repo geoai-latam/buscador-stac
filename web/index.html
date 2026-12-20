@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador STAC · imágenes de cinco catálogos en una búsqueda</title>
+<meta name="description" content="Busca Sentinel-2, Landsat, Sentinel-1, el DEM de Copernicus y CBERS en Earth Search, Planetary Computer, Copernicus Data Space, el Brazil Data Cube del INPE y USGS a la vez. Muestra qué catálogo tiene cada escena y te da el código de Python para bajarla.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=EB+Garamond:ital@1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header>
+      <h1>Buscador STAC</h1>
+      <p class="lede">La misma escena puede estar en cinco catálogos, o solo en uno. Busca en todos a la vez, mira cuál la tiene y llévate el código para bajarla.</p>
+    </header>
+
+    <form id="form" class="form">
+      <label>Producto
+        <select id="producto"></select>
+      </label>
+      <div class="fila">
+        <label>Desde <input type="date" id="desde" required></label>
+        <label>Hasta <input type="date" id="hasta" required></label>
+      </div>
+      <label id="nubes-caja">Nubes hasta <output id="nubes-v">60 %</output>
+        <input type="range" id="nubes" min="0" max="100" step="5" value="60">
+      </label>
+      <label>Lugar
+        <select id="lugar">
+          <option value="">La vista del mapa</option>
+        </select>
+      </label>
+      <p class="area">Área: <span id="area" class="mono">—</span></p>
+      <button class="boton" type="submit" id="buscar">Buscar en los catálogos</button>
+    </form>
+
+    <section id="estado" class="estado" aria-live="polite"></section>
+    <section id="resumen" class="resumen" aria-live="polite"></section>
+    <section id="escenas" class="escenas"></section>
+    <section id="detalle" class="detalle" hidden></section>
+
+    <footer class="pie">Un proyecto de <a href="https://geoailatam.terrnova.com">GeoAI LATAM</a> · Apache-2.0 · <a href="https://github.com/geoai-latam/buscador-stac">código, CLI y servidor MCP</a></footer>
+  </aside>
+  <div class="mapa-caja"><div id="mapa" role="region" aria-label="Mapa: mueve la vista para elegir el área; las huellas de las escenas encontradas se dibujan encima"></div></div>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

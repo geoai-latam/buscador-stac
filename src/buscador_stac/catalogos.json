@@ -1,0 +1,321 @@
+{
+ "version": 1,
+ "catalogos": {
+  "earth-search": {
+   "nombre": "Earth Search",
+   "quien": "Element 84 sobre AWS",
+   "url": "https://earth-search.aws.element84.com/v1",
+   "navegador": true,
+   "sitio": "https://element84.com/earth-search/"
+  },
+  "planetary-computer": {
+   "nombre": "Planetary Computer",
+   "quien": "Microsoft",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1",
+   "navegador": true,
+   "sitio": "https://planetarycomputer.microsoft.com/catalog"
+  },
+  "copernicus": {
+   "nombre": "Copernicus Data Space",
+   "quien": "Comisión Europea y ESA",
+   "url": "https://stac.dataspace.copernicus.eu/v1",
+   "navegador": true,
+   "sitio": "https://dataspace.copernicus.eu/"
+  },
+  "inpe-bdc": {
+   "nombre": "Brazil Data Cube",
+   "quien": "INPE, Brasil",
+   "url": "https://data.inpe.br/bdc/stac/v1",
+   "navegador": true,
+   "region": "Brasil",
+   "sitio": "https://data.inpe.br/bdc/"
+  },
+  "usgs": {
+   "nombre": "LandsatLook",
+   "quien": "USGS, Estados Unidos",
+   "url": "https://landsatlook.usgs.gov/stac-server",
+   "navegador": false,
+   "sitio": "https://landsatlook.usgs.gov/"
+  }
+ },
+ "accesos": {
+  "abierto": {
+   "texto": "Abierto: se baja sin cuenta",
+   "orden": 0
+  },
+  "firma-gratuita": {
+   "texto": "Firma gratuita automática, sin cuenta",
+   "orden": 1
+  },
+  "cuenta-gratuita": {
+   "texto": "Necesita una cuenta gratuita y claves S3",
+   "orden": 2
+  },
+  "cuenta-aws": {
+   "texto": "Necesita una cuenta de AWS: quien descarga paga la transferencia",
+   "orden": 3
+  }
+ },
+ "productos": {
+  "sentinel-2-l2a": {
+   "nombre": "Sentinel-2, reflectancia de superficie (L2A)",
+   "resolucion_m": 10,
+   "nubes": true,
+   "clave": {
+    "patron": "T?(\\d{2}[A-Z]{3})",
+    "campos_tile": [
+     "s2:mgrs_tile",
+     "grid:code"
+    ],
+    "por": "tile-dia"
+   },
+   "bandas_por_defecto": [
+    "rojo",
+    "verde",
+    "azul",
+    "nir"
+   ],
+   "fuentes": {
+    "earth-search": {
+     "coleccion": "sentinel-2-c1-l2a",
+     "acceso": "abierto",
+     "miniatura": [
+      "thumbnail",
+      "preview"
+     ],
+     "bandas": {
+      "azul": "blue",
+      "verde": "green",
+      "rojo": "red",
+      "nir": "nir",
+      "swir16": "swir16",
+      "swir22": "swir22",
+      "clasificacion": "scl",
+      "color": "visual"
+     }
+    },
+    "planetary-computer": {
+     "coleccion": "sentinel-2-l2a",
+     "acceso": "firma-gratuita",
+     "miniatura": [
+      "rendered_preview"
+     ],
+     "bandas": {
+      "azul": "B02",
+      "verde": "B03",
+      "rojo": "B04",
+      "nir": "B08",
+      "swir16": "B11",
+      "swir22": "B12",
+      "clasificacion": "SCL",
+      "color": "visual"
+     }
+    },
+    "copernicus": {
+     "coleccion": "sentinel-2-l2a",
+     "acceso": "cuenta-gratuita",
+     "miniatura": [],
+     "bandas": {
+      "azul": "B02_10m",
+      "verde": "B03_10m",
+      "rojo": "B04_10m",
+      "nir": "B08_10m",
+      "swir16": "B11_20m",
+      "swir22": "B12_20m",
+      "clasificacion": "SCL_20m",
+      "color": "TCI_10m"
+     }
+    },
+    "inpe-bdc": {
+     "coleccion": "S2_L2A-1",
+     "acceso": "abierto",
+     "miniatura": [
+      "thumbnail"
+     ],
+     "bandas": {
+      "azul": "B02",
+      "verde": "B03",
+      "rojo": "B04",
+      "nir": "B08",
+      "swir16": "B11",
+      "swir22": "B12",
+      "clasificacion": "SCL",
+      "color": "TCI"
+     }
+    }
+   }
+  },
+  "landsat-c2-l2": {
+   "nombre": "Landsat 8 y 9, reflectancia de superficie (Colección 2, nivel 2)",
+   "resolucion_m": 30,
+   "nubes": true,
+   "clave": {
+    "patron": "^(L[COTE]0\\d)_L2SP_(\\d{6})_(\\d{8})",
+    "por": "patron"
+   },
+   "bandas_por_defecto": [
+    "rojo",
+    "verde",
+    "azul",
+    "nir"
+   ],
+   "fuentes": {
+    "planetary-computer": {
+     "coleccion": "landsat-c2-l2",
+     "acceso": "firma-gratuita",
+     "miniatura": [
+      "rendered_preview"
+     ],
+     "bandas": {
+      "azul": "blue",
+      "verde": "green",
+      "rojo": "red",
+      "nir": "nir08",
+      "swir16": "swir16",
+      "swir22": "swir22",
+      "calidad": "qa_pixel"
+     }
+    },
+    "earth-search": {
+     "coleccion": "landsat-c2-l2",
+     "acceso": "cuenta-aws",
+     "miniatura": [
+      "thumbnail"
+     ],
+     "bandas": {
+      "azul": "blue",
+      "verde": "green",
+      "rojo": "red",
+      "nir": "nir08",
+      "swir16": "swir16",
+      "swir22": "swir22",
+      "calidad": "qa_pixel"
+     }
+    },
+    "usgs": {
+     "coleccion": "landsat-c2l2-sr",
+     "acceso": "cuenta-aws",
+     "miniatura": [],
+     "alterno": "s3",
+     "bandas": {
+      "azul": "blue",
+      "verde": "green",
+      "rojo": "red",
+      "nir": "nir08",
+      "swir16": "swir16",
+      "swir22": "swir22",
+      "calidad": "qa_pixel"
+     }
+    }
+   }
+  },
+  "sentinel-1-rtc": {
+   "nombre": "Sentinel-1, radar corregido por terreno (RTC)",
+   "resolucion_m": 10,
+   "nubes": false,
+   "clave": {
+    "por": "tiempo",
+    "segundos": 90
+   },
+   "bandas_por_defecto": [
+    "vv",
+    "vh"
+   ],
+   "fuentes": {
+    "planetary-computer": {
+     "coleccion": "sentinel-1-rtc",
+     "acceso": "firma-gratuita",
+     "miniatura": [],
+     "bandas": {
+      "vv": "vv",
+      "vh": "vh"
+     }
+    },
+    "inpe-bdc": {
+     "coleccion": "sentinel-1-rtc-1",
+     "acceso": "abierto",
+     "miniatura": [
+      "thumbnail"
+     ],
+     "bandas": {
+      "vv": "Gamma0_VV",
+      "vh": "Gamma0_VH"
+     }
+    }
+   }
+  },
+  "cop-dem-glo-30": {
+   "nombre": "Copernicus DEM, modelo de elevación de 30 m",
+   "resolucion_m": 30,
+   "nubes": false,
+   "clave": {
+    "patron": "(Copernicus_DSM_COG_10_[NS]\\d{2}_00_[EW]\\d{3}_00)",
+    "por": "patron"
+   },
+   "bandas_por_defecto": [
+    "elevacion"
+   ],
+   "fuentes": {
+    "earth-search": {
+     "coleccion": "cop-dem-glo-30",
+     "acceso": "abierto",
+     "miniatura": [],
+     "sin_firma_s3": true,
+     "bandas": {
+      "elevacion": "data"
+     }
+    },
+    "planetary-computer": {
+     "coleccion": "cop-dem-glo-30",
+     "acceso": "firma-gratuita",
+     "miniatura": [
+      "rendered_preview"
+     ],
+     "bandas": {
+      "elevacion": "data"
+     }
+    },
+    "copernicus": {
+     "coleccion": "cop-dem-glo-30-dged-cog",
+     "acceso": "cuenta-gratuita",
+     "miniatura": [],
+     "bandas": {
+      "elevacion": "data"
+     }
+    }
+   }
+  },
+  "cbers-4-wfi-16d": {
+   "nombre": "CBERS-4 WFI, cubo de 16 días (solo Brasil)",
+   "resolucion_m": 64,
+   "nubes": true,
+   "clave": {
+    "por": "id"
+   },
+   "bandas_por_defecto": [
+    "rojo",
+    "verde",
+    "azul",
+    "nir"
+   ],
+   "fuentes": {
+    "inpe-bdc": {
+     "coleccion": "CBERS4-WFI-16D-2",
+     "acceso": "abierto",
+     "miniatura": [
+      "thumbnail"
+     ],
+     "bandas": {
+      "azul": "BAND13",
+      "verde": "BAND14",
+      "rojo": "BAND15",
+      "nir": "BAND16",
+      "ndvi": "NDVI",
+      "evi": "EVI",
+      "nubes": "CMASK"
+     }
+    }
+   }
+  }
+ }
+}
