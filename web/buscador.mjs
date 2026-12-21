@@ -28,10 +28,22 @@ export function crear(registro) {
     rec(geom.coordinates);
     return [w, s, e, n];
   }
+  function marcoDe(it) {
+    const props = it.properties || {};
+    const epsg = Number(String(props["proj:code"] || props["proj:epsg"] || "").replace("EPSG:", ""));
+    if (!(epsg > 32600 && epsg < 32761)) return null;
+    // la miniatura cubre la tesela entera: su marco es el del activo más grande (proj:bbox, o transform + shape)
+    for (const a of Object.values(it.assets || {})) {
+      if (Array.isArray(a["proj:bbox"]) && a["proj:bbox"].length === 4) return { epsg, bbox: a["proj:bbox"] };
+      const t = a["proj:transform"], s = a["proj:shape"];
+      if (Array.isArray(t) && Array.isArray(s) && t[1] === 0 && t[3] === 0) return { epsg, bbox: [t[2], t[5] + t[4] * s[0], t[2] + t[0] * s[1], t[5]] };
+    }
+    return Array.isArray(props["proj:bbox"]) ? { epsg, bbox: props["proj:bbox"] } : null;
+  }
   const cruzan = (a, b) => !a || !b || !(a[2] < b[0] || b[2] < a[0] || a[3] < b[1] || b[3] < a[1]);
   const ordenAcceso = (c) => accesos[c.acceso].orden;
 
-  function agrupar(nombreProducto, items) {
+  function agrupar(nombreProducto, items, conExtra = false) {
     const prod = productos[nombreProducto], regla = prod.clave;
     const escenas = new Map(), sinClave = [];
     for (const [cat, it] of items) {
@@ -42,6 +54,16 @@ export function crear(registro) {
       const copia = { catalogo: cat, id: it.id, coleccion: f.coleccion, fecha: props.datetime || props.start_datetime || "",
         nube: nube == null ? null : Math.round(nube * 10) / 10, acceso: f.acceso, miniatura,
         tilejson: (it.assets || {}).tilejson ? it.assets.tilejson.href : null };
+      if (conExtra) copia.extra = {
+        plataforma: props.platform || props.constellation || null,
+        sol: props["view:sun_elevation"] ?? (props["s2:mean_solar_zenith"] != null ? Math.round((90 - props["s2:mean_solar_zenith"]) * 10) / 10 : null),
+        gsd: props.gsd ?? null, orbita: props["sat:relative_orbit"] ?? props["s2:datatake_id"] ?? null,
+        wrs: props["landsat:wrs_path"] ? props["landsat:wrs_path"] + "/" + props["landsat:wrs_row"] : null,
+        polarizaciones: props["sar:polarizations"] || null, modo: props["sar:instrument_mode"] || null,
+        nubeTierra: props["landsat:cloud_cover_land"] ?? null, sinDatos: props["s2:nodata_pixel_percentage"] ?? null,
+        // el marco de la tesela entera (la miniatura la cubre toda, también lo que no tiene dato): para ponerla en su sitio
+        marco: marcoDe(it),
+      };
       const bbox = it.bbox || bboxDe(it.geometry);
       let k = claveDe(nombreProducto, it);
       if (k === null && regla.por === "tiempo") {
@@ -105,7 +127,7 @@ export function crear(registro) {
       porCatalogo[c] = info;
       for (const x of items) juntos.push([c, x]);
     });
-    return { producto: nombreProducto, bbox, desde, hasta, escenas: agrupar(nombreProducto, juntos), porCatalogo };
+    return { producto: nombreProducto, bbox, desde, hasta, escenas: agrupar(nombreProducto, juntos, true), porCatalogo };
   }
 
   const PREPARAR = {
