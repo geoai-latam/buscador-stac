@@ -32,10 +32,18 @@ es agregar unas líneas ahí.
 ## En el navegador
 
 [geoai-latam.github.io/buscador-stac](https://geoai-latam.github.io/buscador-stac/) consulta los catálogos
-directamente desde tu navegador, sin servidor en el medio. Mueve el mapa o elige una ciudad, busca, y
-cada fila de la tabla es una escena con un punto por catálogo. Al elegirla se pinta en el mapa (cuando
-Planetary Computer la puede servir), se ven sus copias con lo que pide cada una para bajarla y aparece el
-código. LandsatLook del USGS no responde a navegadores (CORS): se consulta desde Python.
+directamente desde tu navegador, sin servidor en el medio, en tres pasos: qué imagen, dónde (busca un lugar,
+dibuja un rectángulo o usa `?lugar=` en la dirección) y cuándo. Lo que devuelve:
+
+- **Las vistas previas** de cada escena en una galería, y la de la escena elegida puesta sobre su tesela en el
+  mapa, con una barra de transparencia. Salen de Earth Search, que sirve la miniatura de cada tesela MGRS.
+- **Una línea de tiempo** con el porcentaje de nubes de cada fecha, para ver de un vistazo cuándo hubo días
+  despejados. Las huellas en el mapa van coloreadas por nubes, y una casilla deja solo las de menos de 20 %.
+- **La ficha de la escena**: plataforma, ángulo del sol, resolución, órbita, nubes sobre tierra y píxeles sin dato.
+- **Qué catálogo la tiene**, lo que pide cada copia para bajarla y el código.
+
+La página también explica en qué se diferencia de STAC Browser, Planetary Computer Explorer, Copernicus Browser
+y stac-map. LandsatLook del USGS no responde a navegadores (CORS): se consulta desde Python.
 
 ![El detalle de una escena: dónde está, qué pide cada copia y el código](docs/codigo.png)
 
